@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "The service name must start with a letter or number.  The account name can contain letters, numbers, and dashes. The final character must be a letter or a number. The service name length must be from 3 to 24 characters."
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.healthcare_medtech_service_lookup : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.workspace_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
